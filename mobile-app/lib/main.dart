@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:battery_plus/battery_plus.dart';
-import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() => runApp(const OpenDeckApp());
@@ -79,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (r.statusCode == 200 && mounted) {
         final d = jsonDecode(r.body);
         setState(() { telemetry = d['telemetry'] ?? {}; targetFan = d['state']?['last_fan'] ?? 40; });
-        if (d['state']?['phone']?['ping'] == true) FlutterRingtonePlayer().playAlarm();
+        if (d['state']?['phone']?['ping'] == true) SystemSound.play(SystemSoundType.alert); HapticFeedback.vibrate();
       }
     } catch (_) {}
   }
