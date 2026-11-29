@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "io.opendeck.opendeck_mobile"
-    compileSdk = 36
+    compileSdk = 37.1
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
