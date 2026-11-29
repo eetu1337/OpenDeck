@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+mobile-app/build/
+mobile-app/.dart_tool/
+.opendeck_config.json

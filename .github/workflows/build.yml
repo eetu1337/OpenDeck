@@ -1,0 +1,38 @@
+name: Build Cross-Platform Releases
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install fastapi uvicorn psutil pillow pyperclip qrcode python-multipart pyinstaller
+      - run: pyinstaller --onefile --name OpenDeck-Windows pc-agent/server.py
+      - uses: actions/upload-artifact@v4
+        with: { name: OpenDeck-Windows-exe, path: dist/OpenDeck-Windows.exe }
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install fastapi uvicorn psutil pillow pyperclip qrcode python-multipart pyinstaller
+      - run: pyinstaller --onefile --name OpenDeck-Linux pc-agent/server.py
+      - uses: actions/upload-artifact@v4
+        with: { name: OpenDeck-Linux-bin, path: dist/OpenDeck-Linux }
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.24.0' }
+      - run: cd mobile-app && flutter pub get && flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with: { name: OpenDeck-Android-apk, path: mobile-app/build/app/outputs/flutter-apk/app-release.apk }
